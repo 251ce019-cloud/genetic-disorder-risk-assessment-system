@@ -37,6 +37,7 @@ symptom_3 = st.number_input("Symptom 3", min_value=0, max_value=1, value=0)
 symptom_4 = st.number_input("Symptom 4", min_value=0, max_value=1, value=0)
 symptom_5 = st.number_input("Symptom 5", min_value=0, max_value=1, value=0)
 
+
 if st.button("Predict Genetic Disorder Risk"):
     data = {
         "genes_mother": genes_mother,
@@ -52,17 +53,18 @@ if st.button("Predict Genetic Disorder Risk"):
         "symptom_4": symptom_4,
         "symptom_5": symptom_5
     }
-  try:
-    response = requests.post(
-        "https://genetic-disorder-risk-assessment-system.onrender.com/predict",
-        json=data
-    )
 
-    if response.status_code == 200:
-        result = response.json()
-        st.success("Prediction: " + result["prediction"])
-    else:
-        st.error("Flask Error: " + response.text)
+    try:
+        response = requests.post(
+            "https://genetic-disorder-risk-assessment-system.onrender.com/predict",
+            json=data
+        )
 
-except requests.exceptions.ConnectionError:
-    st.error("Flask server is not running.")
+        if response.status_code == 200:
+            result = response.json()
+            st.success("Prediction: " + result["prediction"])
+        else:
+            st.error("Flask Error: " + response.text)
+
+    except requests.exceptions.ConnectionError:
+        st.error("Flask server is not running.")
