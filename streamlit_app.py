@@ -52,17 +52,17 @@ if st.button("Predict Genetic Disorder Risk"):
         "symptom_4": symptom_4,
         "symptom_5": symptom_5
     }
-    try:
-        response = requests.post(
-            "http://127.0.0.1:5000/predict",
-            json=data
-        )
+  try:
+    response = requests.post(
+        "https://genetic-disorder-risk-assessment-system.onrender.com/predict",
+        json=data
+    )
 
-        if response.status_code == 200:
-            result = response.json()
-            st.success("Prediction: " + result["prediction"])
-        else:
-            st.error("Flask Error: " + response.text)
+    if response.status_code == 200:
+        result = response.json()
+        st.success("Prediction: " + result["prediction"])
+    else:
+        st.error("Flask Error: " + response.text)
 
-    except requests.exceptions.ConnectionError:
-        st.error("Flask server is not running.")
+except requests.exceptions.ConnectionError:
+    st.error("Flask server is not running.")
